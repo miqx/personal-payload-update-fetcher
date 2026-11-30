@@ -33,20 +33,25 @@ jobs:
           if not elf_asset:
               raise RuntimeError("No .elf or .bin asset found in latest release")
 
-          payload_entry = [{
-              "name": "kstuff-ng",
-              "filename": elf_asset["name"],
-              "url": elf_asset["browser_download_url"],
-              "source": "https://github.com/EchoStretch/kstuff-ng",
-              "source_direct": elf_asset["browser_download_url"],
-              "description": "Kstuff Next Gen - FPKG and homebrew support for PS5 1.00-13.60.",
-              "last_update": last_update,
-              "version": version,
-              "category": "Kernel & Patches"
-          }]
+          catalog = {
+              "name": "Personal Payload Feed",
+              "payloads": [
+                  {
+                      "id": "kstuff-ng",
+                      "name": "kstuff-ng",
+                      "filename": elf_asset["name"],
+                      "url": elf_asset["browser_download_url"],
+                      "description": "Kstuff Next Gen - FPKG and homebrew support for PS5 1.00-13.60.",
+                      "version": version,
+                      "last_update": last_update,
+                      "category": "Kernel",
+                      "author": "EchoStretch"
+                  }
+              ]
+          }
 
           with open("payloads.json", "w") as f:
-              json.dump(payload_entry, f, indent=2)
+              json.dump(catalog, f, indent=2)
           EOF
           rm -f release.json
 
