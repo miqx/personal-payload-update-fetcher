@@ -2,9 +2,7 @@ name: Auto-Update kstuff-ng Payload Feed
 
 on:
   schedule:
-    # Runs automatically every 6 hours
     - cron: '0 */6 * * *'
-  # Allows you to run it manually anytime from the Actions tab
   workflow_dispatch:
 
 permissions:
@@ -18,18 +16,19 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Fetch latest kstuff-ng release and build payloads.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 -c '
-          import urllib.request, json
+          gh api repos/EchoStretch/kstuff-ng/releases/latest > release.json
+          python3 - << 'EOF'
+          import json
 
-          api_url = "https://github.com"
-          req = urllib.request.Request(api_url, headers={"User-Agent": "Mozilla/5.0"})
-          data = json.loads(urllib.request.urlopen(req).read().decode())
+          with open("release.json", "r") as f:
+              data = json.load(f)
 
           version = data["tag_name"]
           last_update = data["published_at"][:10]
-          
-          # Find the .elf or .bin asset in the release
+
           elf_asset = next((a for a in data["assets"] if a["name"].endswith((".elf", ".bin"))), None)
           if not elf_asset:
               raise RuntimeError("No .elf or .bin asset found in latest release")
@@ -48,7 +47,8 @@ jobs:
 
           with open("payloads.json", "w") as f:
               json.dump(payload_entry, f, indent=2)
-          '
+          EOF
+          rm -f release.json
 
       - name: Commit and push updated payloads.json
         run: |
