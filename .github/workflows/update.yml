@@ -1,0 +1,58 @@
+name: Auto-Update kstuff-ng Payload Feed
+
+on:
+  schedule:
+    # Runs automatically every 6 hours
+    - cron: '0 */6 * * *'
+  # Allows you to run it manually anytime from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest kstuff-ng release and build payloads.json
+        run: |
+          python3 -c '
+          import urllib.request, json
+
+          api_url = "https://github.com"
+          req = urllib.request.Request(api_url, headers={"User-Agent": "Mozilla/5.0"})
+          data = json.loads(urllib.request.urlopen(req).read().decode())
+
+          version = data["tag_name"]
+          last_update = data["published_at"][:10]
+          
+          # Find the .elf or .bin asset in the release
+          elf_asset = next((a for a in data["assets"] if a["name"].endswith((".elf", ".bin"))), None)
+          if not elf_asset:
+              raise RuntimeError("No .elf or .bin asset found in latest release")
+
+          payload_entry = [{
+              "name": "kstuff-ng",
+              "filename": elf_asset["name"],
+              "url": elf_asset["browser_download_url"],
+              "source": "https://github.com/EchoStretch/kstuff-ng",
+              "source_direct": elf_asset["browser_download_url"],
+              "description": "Kstuff Next Gen - FPKG and homebrew support for PS5 1.00-13.60.",
+              "last_update": last_update,
+              "version": version,
+              "category": "Kernel & Patches"
+          }]
+
+          with open("payloads.json", "w") as f:
+              json.dump(payload_entry, f, indent=2)
+          '
+
+      - name: Commit and push updated payloads.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add payloads.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update kstuff-ng feed" && git push)
