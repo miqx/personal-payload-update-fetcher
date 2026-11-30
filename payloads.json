@@ -1,13 +1,16 @@
-[
-  {
-    "name": "kstuff-ng",
-    "filename": "kstuff.elf",
-    "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.00/kstuff.elf",
-    "source": "https://github.com/EchoStretch/kstuff-ng",
-    "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.00/kstuff.elf",
-    "description": "Kstuff Next Gen - FPKG and homebrew support for PS5 1.00-13.60.",
-    "last_update": "2026-11-30",
-    "version": "v1.00",
-    "category": "Kernel & Patches"
-  }
-]
+{
+  "name": "Personal Payload Feed",
+  "payloads": [
+    {
+      "id": "kstuff-ng",
+      "name": "kstuff-ng",
+      "filename": "kstuff.elf",
+      "url": "https://github.com",
+      "description": "Kstuff Next Gen - FPKG and homebrew support for PS5 1.00-13.60.",
+      "version": "v1.00",
+      "last_update": "2026-11-30",
+      "category": "Kernel",
+      "author": "EchoStretch"
+    }
+  ]
+}
