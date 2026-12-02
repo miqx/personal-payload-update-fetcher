@@ -1,4 +1,21 @@
-- name: Update payloads.json from existing entries
+name: Auto-Update PS5 Payload Feed
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update payloads.json from existing entries
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -48,3 +65,10 @@
               json.dump(catalog, f, indent=2)
               f.write("\n")
           EOF
+
+      - name: Commit and push updated payloads.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add payloads.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update PS5 payload feed" && git push)
