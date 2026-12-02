@@ -11,6 +11,17 @@
       "last_update": "2026-12-02",
       "category": "Kernel",
       "author": "EchoStretch"
+    },
+    {
+      "id": "zhithemes",
+      "name": "ZhiThemes",
+      "filename": "ZhiThemes.elf",
+      "url": "https://github.com/itsRealZhi/ZhiThemes/releases/download/0.1.1-alpha/ZhiThemes.elf",
+      "description": "Real ShellUI custom themes, folders, vertical covers, and live web editor (:4444).",
+      "version": "0.1.1-alpha",
+      "last_update": "2026-11-23",
+      "category": "Theming",
+      "author": "itsRealZhi"
     }
   ]
 }
