@@ -10,18 +10,20 @@
       "version": "v1.02",
       "last_update": "2026-12-02",
       "category": "Kernel",
-      "author": "EchoStretch"
+      "author": "EchoStretch",
+      "checksum": "8c98e80dd2d8f36aadec31cfffc6cd11ca461e8fe5d12c14c4fc8d352d881b3c"
     },
     {
       "id": "zhithemes",
       "name": "ZhiThemes",
       "filename": "ZhiThemes.elf",
-      "url": "https://github.com/itsRealZhi/ZhiThemes/releases/download/0.1.1-alpha/ZhiThemes.elf",
+      "url": "https://github.com/itsRealZhi/ZhiThemes/releases/download/v0.1.1-alpha/ZhiThemes.elf",
       "description": "Real ShellUI custom themes, folders, vertical covers, and live web editor (:4444).",
-      "version": "0.1.1-alpha",
+      "version": "v0.1.1-alpha",
       "last_update": "2026-11-23",
       "category": "Theming",
-      "author": "itsRealZhi"
+      "author": "itsRealZhi",
+      "checksum": "9b10d1cd2e5f2dcdce482790fa3e9bdd0fcd7797ca6550683439db64c61209c1"
     }
   ]
 }
