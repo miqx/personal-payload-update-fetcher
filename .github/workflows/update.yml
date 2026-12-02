@@ -26,6 +26,20 @@ jobs:
           import subprocess
           import urllib.request
 
+          def get_target_release(repo: str):
+              raw = subprocess.check_output(
+                  ["gh", "api", f"repos/{repo}/releases"],
+                  text=True,
+              )
+              releases = [r for r in json.loads(raw) if not r.get("draft")]
+              if not releases:
+                  return None
+              # Prefer a full (non-prerelease) release if present, otherwise use latest pre-release
+              for r in releases:
+                  if not r.get("prerelease"):
+                      return r
+              return releases[0]
+
           with open("payloads.json", "r", encoding="utf-8") as f:
               catalog = json.load(f)
 
@@ -35,31 +49,34 @@ jobs:
                   continue
 
               repo = match.group(1)
-              raw = subprocess.check_output(
-                  ["gh", "api", f"repos/{repo}/releases/latest"],
-                  text=True,
-              )
-              data = json.loads(raw)
+              try:
+                  data = get_target_release(repo)
+                  if not data:
+                      print(f"Skipping {repo}: no published releases found")
+                      continue
 
-              target_name = item.get("filename", "")
-              assets = data.get("assets", [])
+                  target_name = item.get("filename", "")
+                  assets = data.get("assets", [])
 
-              asset = next((a for a in assets if a["name"] == target_name), None) or next(
-                  (a for a in assets if a["name"].endswith((".elf", ".bin"))),
-                  None,
-              )
+                  asset = next((a for a in assets if a["name"] == target_name), None) or next(
+                      (a for a in assets if a["name"].endswith((".elf", ".bin"))),
+                      None,
+                  )
 
-              if not asset:
-                  raise RuntimeError(f"No matching asset found in {repo}")
+                  if not asset:
+                      print(f"Skipping {repo}: no matching asset found")
+                      continue
 
-              download_url = asset["browser_download_url"]
-              elf_bytes = urllib.request.urlopen(download_url).read()
+                  download_url = asset["browser_download_url"]
+                  elf_bytes = urllib.request.urlopen(download_url).read()
 
-              item["filename"] = asset["name"]
-              item["url"] = download_url
-              item["version"] = data["tag_name"]
-              item["last_update"] = data["published_at"][:10]
-              item["checksum"] = hashlib.sha256(elf_bytes).hexdigest()
+                  item["filename"] = asset["name"]
+                  item["url"] = download_url
+                  item["version"] = data["tag_name"]
+                  item["last_update"] = data["published_at"][:10]
+                  item["checksum"] = hashlib.sha256(elf_bytes).hexdigest()
+              except subprocess.CalledProcessError as e:
+                  print(f"Skipping {repo}: GitHub API error ({e})")
 
           with open("payloads.json", "w", encoding="utf-8") as f:
               json.dump(catalog, f, indent=2)
