@@ -1,28 +1,13 @@
-name: Auto-Update PS5 Payload Feed
-
-on:
-  schedule:
-    - cron: '0 */6 * * *'
-  workflow_dispatch:
-
-permissions:
-  contents: write
-
-jobs:
-  update-json:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Update payloads.json from existing entries
+- name: Update payloads.json from existing entries
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - << 'EOF'
+          import hashlib
           import json
           import re
           import subprocess
+          import urllib.request
 
           with open("payloads.json", "r", encoding="utf-8") as f:
               catalog = json.load(f)
@@ -50,19 +35,16 @@ jobs:
               if not asset:
                   raise RuntimeError(f"No matching asset found in {repo}")
 
+              download_url = asset["browser_download_url"]
+              elf_bytes = urllib.request.urlopen(download_url).read()
+
               item["filename"] = asset["name"]
-              item["url"] = asset["browser_download_url"]
+              item["url"] = download_url
               item["version"] = data["tag_name"]
               item["last_update"] = data["published_at"][:10]
+              item["checksum"] = hashlib.sha256(elf_bytes).hexdigest()
 
           with open("payloads.json", "w", encoding="utf-8") as f:
               json.dump(catalog, f, indent=2)
               f.write("\n")
           EOF
-
-      - name: Commit and push updated payloads.json
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add payloads.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update PS5 payload feed" && git push)
