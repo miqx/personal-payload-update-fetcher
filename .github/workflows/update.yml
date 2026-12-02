@@ -1,4 +1,4 @@
-name: Auto-Update kstuff-ng Payload Feed
+name: Auto-Update PS5 Payload Feed
 
 on:
   schedule:
@@ -15,49 +15,54 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch latest kstuff-ng release and build payloads.json
+      - name: Update payloads.json from existing entries
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh api repos/EchoStretch/kstuff-ng/releases/latest > release.json
           python3 - << 'EOF'
           import json
+          import re
+          import subprocess
 
-          with open("release.json", "r") as f:
-              data = json.load(f)
+          with open("payloads.json", "r", encoding="utf-8") as f:
+              catalog = json.load(f)
 
-          version = data["tag_name"]
-          last_update = data["published_at"][:10]
+          for item in catalog.get("payloads", []):
+              match = re.match(r"^https://github\.com/([^/]+/[^/]+)/", item.get("url", ""))
+              if not match:
+                  continue
 
-          elf_asset = next((a for a in data["assets"] if a["name"].endswith((".elf", ".bin"))), None)
-          if not elf_asset:
-              raise RuntimeError("No .elf or .bin asset found in latest release")
+              repo = match.group(1)
+              raw = subprocess.check_output(
+                  ["gh", "api", f"repos/{repo}/releases/latest"],
+                  text=True,
+              )
+              data = json.loads(raw)
 
-          catalog = {
-              "name": "Personal Payload Feed",
-              "payloads": [
-                  {
-                      "id": "kstuff-ng",
-                      "name": "kstuff-ng",
-                      "filename": elf_asset["name"],
-                      "url": elf_asset["browser_download_url"],
-                      "description": "Kstuff Next Gen - FPKG and homebrew support for PS5 1.00-13.60.",
-                      "version": version,
-                      "last_update": last_update,
-                      "category": "Kernel",
-                      "author": "EchoStretch"
-                  }
-              ]
-          }
+              target_name = item.get("filename", "")
+              assets = data.get("assets", [])
 
-          with open("payloads.json", "w") as f:
+              asset = next((a for a in assets if a["name"] == target_name), None) or next(
+                  (a for a in assets if a["name"].endswith((".elf", ".bin"))),
+                  None,
+              )
+
+              if not asset:
+                  raise RuntimeError(f"No matching asset found in {repo}")
+
+              item["filename"] = asset["name"]
+              item["url"] = asset["browser_download_url"]
+              item["version"] = data["tag_name"]
+              item["last_update"] = data["published_at"][:10]
+
+          with open("payloads.json", "w", encoding="utf-8") as f:
               json.dump(catalog, f, indent=2)
+              f.write("\n")
           EOF
-          rm -f release.json
 
       - name: Commit and push updated payloads.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add payloads.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update kstuff-ng feed" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update PS5 payload feed" && git push)
