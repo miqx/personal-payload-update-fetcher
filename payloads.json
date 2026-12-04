@@ -24,6 +24,16 @@
       "category": "Theming",
       "author": "itsRealZhi",
       "checksum": "9b10d1cd2e5f2dcdce482790fa3e9bdd0fcd7797ca6550683439db64c61209c1"
+    },
+    {
+      "name": "PS5 Cleanup",
+      "filename": "ps5cleanup_v1.4.elf",
+      "url": "https://github.com",
+      "source": "https://github.com/xXBneutzerNameXx/PS5-Cleanup",
+      "description": "Cleans up leftover files, temp PKGs, and broken entries on a jailbroken PS5 without rebuilding the database.",
+      "version": "1.4",
+      "category": "Utilities & Tools",
+      "last_update": "2026-11-28"
     }
   ]
 }
