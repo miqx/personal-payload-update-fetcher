@@ -43,8 +43,7 @@
       "source": "https://github.com/knutwurst/ps5-patchdl",
       "description": "Official updates for your PS5 and PS4 games, from any browser. Runs on firmware 1.00 to 13.60.",
       "version": "0.3.13",
-      "category": "Utility",
-      "checksum": "257cce632b9ad701094dad3f8c0206ff87ab6b417415a57ebfd558c5ee3b0c50"
+      "category": "Utility"
     }
   ]
 }
