@@ -46,13 +46,15 @@
       "category": "Utility"
     },
     {
+      "id": "cheatrunner",
       "name": "CheatRunner",
-      "version": "0.18.1",
-      "description": "All-in-one PS4/PS5 cheat trainer and XML game patcher with 13.60 support (Port 9999)",
-      "author": "notmaj0r",
       "filename": "CheatRunner.elf",
       "url": "https://github.com",
-      "source": "https://github.com"
+      "source": "https://github.com/notmaj0r/CheatRunner",
+      "description": "Web-based game cheat trainer and patch manager (port 9999)",
+      "version": "latest",
+      "category": "Cheats & Patches",
+      "author": "notmaj0r"
     }
   ]
 }
