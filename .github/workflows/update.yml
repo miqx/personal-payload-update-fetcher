@@ -15,71 +15,108 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Update payloads.json from existing entries
+      - name: Update payloads.json from urls.json
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - << 'EOF'
           import hashlib
           import json
+          import os
           import re
           import subprocess
           import urllib.request
 
+          def slugify(text: str) -> str:
+              return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+          def parse_repo(repo_url: str) -> str:
+              cleaned = repo_url.strip().rstrip("/")
+              match = re.match(r"^https?://github\.com/([^/]+/[^/]+?)(?:\.git)?$", cleaned)
+              if not match:
+                  raise ValueError(f"Invalid GitHub repo URL: {repo_url}")
+              return match.group(1)
+
+          def gh_json(path: str):
+              raw = subprocess.check_output(["gh", "api", path], text=True)
+              return json.loads(raw)
+
           def get_target_release(repo: str):
-              raw = subprocess.check_output(
-                  ["gh", "api", f"repos/{repo}/releases"],
-                  text=True,
-              )
-              releases = [r for r in json.loads(raw) if not r.get("draft")]
+              releases = [r for r in gh_json(f"repos/{repo}/releases") if not r.get("draft")]
               if not releases:
                   return None
-              # Prefer a full (non-prerelease) release if present, otherwise use latest pre-release
               for r in releases:
                   if not r.get("prerelease"):
                       return r
               return releases[0]
 
-          with open("payloads.json", "r", encoding="utf-8") as f:
-              catalog = json.load(f)
+          with open("urls.json", "r", encoding="utf-8") as f:
+              url_entries = json.load(f)
 
-          for item in catalog.get("payloads", []):
-              match = re.match(r"^https://github\.com/([^/]+/[^/]+)/", item.get("url", ""))
-              if not match:
+          repo_urls = [
+              entry["url"] if isinstance(entry, dict) else entry
+              for entry in url_entries
+          ]
+
+          existing_by_id = {}
+          if os.path.exists("payloads.json"):
+              with open("payloads.json", "r", encoding="utf-8") as f:
+                  loaded = json.load(f)
+                  items = loaded if isinstance(loaded, list) else loaded.get("payloads", [])
+                  existing_by_id = {item["id"]: item for item in items if "id" in item}
+
+          payloads = []
+          for repo_url in repo_urls:
+              try:
+                  repo = parse_repo(repo_url)
+                  owner, repo_name = repo.split("/", 1)
+                  repo_meta = gh_json(f"repos/{repo}")
+                  release = get_target_release(repo)
+              except Exception as e:
+                  print(f"Skipping {repo_url}: {e}")
                   continue
 
-              repo = match.group(1)
-              try:
-                  data = get_target_release(repo)
-                  if not data:
-                      print(f"Skipping {repo}: no published releases found")
-                      continue
+              payload_id = slugify(repo_name)
+              prev = existing_by_id.get(payload_id, {})
 
-                  target_name = item.get("filename", "")
-                  assets = data.get("assets", [])
+              if not release:
+                  print(f"Skipping {repo}: no published releases found")
+                  if prev:
+                      payloads.append(prev)
+                  continue
 
-                  asset = next((a for a in assets if a["name"] == target_name), None) or next(
-                      (a for a in assets if a["name"].endswith((".elf", ".bin"))),
-                      None,
-                  )
+              target_name = prev.get("filename", "")
+              assets = release.get("assets", [])
+              asset = (
+                  next((a for a in assets if a.get("name") == target_name), None)
+                  or next((a for a in assets if a.get("name", "").endswith((".elf", ".bin"))), None)
+              )
 
-                  if not asset:
-                      print(f"Skipping {repo}: no matching asset found")
-                      continue
+              if not asset:
+                  print(f"Skipping {repo}: no matching asset found")
+                  if prev:
+                      payloads.append(prev)
+                  continue
 
-                  download_url = asset["browser_download_url"]
-                  elf_bytes = urllib.request.urlopen(download_url).read()
+              download_url = asset["browser_download_url"]
+              elf_bytes = urllib.request.urlopen(download_url, timeout=60).read()
+              published_at = release.get("published_at") or release.get("created_at") or ""
 
-                  item["filename"] = asset["name"]
-                  item["url"] = download_url
-                  item["version"] = data["tag_name"]
-                  item["last_update"] = data["published_at"][:10]
-                  item["checksum"] = hashlib.sha256(elf_bytes).hexdigest()
-              except subprocess.CalledProcessError as e:
-                  print(f"Skipping {repo}: GitHub API error ({e})")
+              payloads.append({
+                  "id": payload_id,
+                  "name": prev.get("name") or repo_meta.get("name") or repo_name,
+                  "filename": asset["name"],
+                  "url": download_url,
+                  "description": prev.get("description") or repo_meta.get("description") or "",
+                  "version": release.get("tag_name") or prev.get("version") or "",
+                  "last_update": published_at[:10] if published_at else prev.get("last_update", ""),
+                  "category": prev.get("category") or "",
+                  "author": prev.get("author") or owner,
+                  "checksum": hashlib.sha256(elf_bytes).hexdigest(),
+              })
 
           with open("payloads.json", "w", encoding="utf-8") as f:
-              json.dump(catalog, f, indent=2)
+              json.dump(payloads, f, indent=2)
               f.write("\n")
           EOF
 
