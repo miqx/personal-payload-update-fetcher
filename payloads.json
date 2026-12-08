@@ -1,60 +1,65 @@
 {
   "name": "Personal Payload Feed",
   "payloads": [
-    {
-      "id": "kstuff-ng",
-      "name": "kstuff-ng",
-      "filename": "kstuff.elf",
-      "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.04/kstuff.elf",
-      "description": "Kstuff Next Gen - FPKG and homebrew support for PS5 1.00-13.60.",
-      "version": "v1.04",
-      "last_update": "2026-12-04",
-      "category": "Kernel",
-      "author": "EchoStretch",
-      "checksum": "e026e08c000faba8a9efc22e37380f689f4978133ed2bfaff7f2f7d863bb0d00"
-    },
-    {
-      "id": "zhithemes",
-      "name": "ZhiThemes",
-      "filename": "ZhiThemes.elf",
-      "url": "https://github.com/itsRealZhi/ZhiThemes/releases/download/v0.1.1-alpha/ZhiThemes.elf",
-      "description": "Real ShellUI custom themes, folders, vertical covers, and live web editor (:4444).",
-      "version": "v0.1.1-alpha",
-      "last_update": "2026-11-23",
-      "category": "Theming",
-      "author": "itsRealZhi",
-      "checksum": "9b10d1cd2e5f2dcdce482790fa3e9bdd0fcd7797ca6550683439db64c61209c1"
-    },
-    {
-      "name": "PS5 Cleanup",
-      "filename": "ps5cleanup_v1.4.elf",
-      "url": "https://github.com",
-      "source": "https://github.com/xXBneutzerNameXx/PS5-Cleanup",
-      "description": "Cleans up leftover files, temp PKGs, and broken entries on a jailbroken PS5 without rebuilding the database.",
-      "version": "1.4",
-      "category": "Utilities & Tools",
-      "last_update": "2026-11-28"
-    },
-    {
-      "id": "ps5-patchdl",
-      "name": "PatchDL",
-      "filename": "patchdl_0.3.13.elf",
-      "url": "https://github.com",
-      "source": "https://github.com/knutwurst/ps5-patchdl",
-      "description": "Official updates for your PS5 and PS4 games, from any browser. Runs on firmware 1.00 to 13.60.",
-      "version": "0.3.13",
-      "category": "Utility"
-    },
-    {
-      "id": "cheatrunner",
-      "name": "CheatRunner",
-      "filename": "CheatRunner.elf",
-      "url": "https://github.com",
-      "source": "https://github.com/notmaj0r/CheatRunner",
-      "description": "Web-based game cheat trainer and patch manager (port 9999)",
-      "version": "latest",
-      "category": "Cheats & Patches",
-      "author": "notmaj0r"
-    }
+      {
+        "id": "kstuff-ng",
+        "name": "kstuff-ng",
+        "filename": "kstuff.elf",
+        "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.04/kstuff.elf",
+        "description": "Kstuff Next Gen - FPKG and homebrew support for PS5 1.00-13.60.",
+        "version": "v1.04",
+        "last_update": "2026-12-04",
+        "category": "Kernel",
+        "author": "EchoStretch",
+        "checksum": "e026e08c000faba8a9efc22e37380f689f4978133ed2bfaff7f2f7d863bb0d00"
+      },
+      {
+        "id": "zhithemes",
+        "name": "ZhiThemes",
+        "filename": "ZhiThemes.elf",
+        "url": "https://github.com/itsRealZhi/ZhiThemes/releases/download/v0.1.1-alpha/ZhiThemes.elf",
+        "description": "Real ShellUI custom themes, folders, vertical covers, and live web editor (:4444).",
+        "version": "v0.1.1-alpha",
+        "last_update": "2026-11-23",
+        "category": "Theming",
+        "author": "itsRealZhi",
+        "checksum": "9b10d1cd2e5f2dcdce482790fa3e9bdd0fcd7797ca6550683439db64c61209c1"
+      },
+      {
+        "id": "ps5-cleanup",
+        "name": "PS5 Cleanup",
+        "filename": "ps5cleanup_v1.4.elf",
+        "url": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.4/ps5cleanup_v1.4.elf",
+        "description": "Cleans up leftover files, temp PKGs, and broken entries on a jailbroken PS5 without rebuilding the database.",
+        "version": "1.4",
+        "last_update": "2026-11-28",
+        "category": "Utilities & Tools",
+        "author": "xXBneutzerNameXx",
+        "checksum": ""
+      },
+      {
+        "id": "ps5-patchdl",
+        "name": "PatchDL",
+        "filename": "patchdl_0.3.13.elf",
+        "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/0.3.13/patchdl_0.3.13.elf",
+        "description": "Official updates for your PS5 and PS4 games, from any browser. Runs on firmware 1.00 to 13.60.",
+        "version": "0.3.13",
+        "last_update": "",
+        "category": "Utility",
+        "author": "knutwurst",
+        "checksum": ""
+      },
+      {
+        "id": "cheatrunner",
+        "name": "CheatRunner",
+        "filename": "CheatRunner.elf",
+        "url": "https://github.com/notmaj0r/CheatRunner/releases/download/v0.18.1/CheatRunner.elf",
+        "description": "Web-based game cheat trainer and patch manager (port 9999)",
+        "version": "latest",
+        "last_update": "",
+        "category": "Cheats & Patches",
+        "author": "notmaj0r",
+        "checksum": ""
+      }
   ]
 }
