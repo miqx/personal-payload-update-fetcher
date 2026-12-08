@@ -51,7 +51,14 @@ jobs:
               return releases[0]
 
           with open("urls.json", "r", encoding="utf-8") as f:
-              url_entries = json.load(f)
+              raw_urls = f.read()
+
+          try:
+              url_entries = json.loads(raw_urls)
+          except json.JSONDecodeError as e:
+              print("Failed to parse urls.json. Raw contents:")
+              print(repr(raw_urls))
+              raise e
 
           repo_urls = [
               entry["url"] if isinstance(entry, dict) else entry
