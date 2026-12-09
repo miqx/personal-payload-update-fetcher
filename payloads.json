@@ -38,14 +38,14 @@
   {
     "id": "ps5-patchdl",
     "name": "ps5-patchdl",
-    "filename": "patchdl_0.3.13.elf",
-    "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.13/patchdl_0.3.13.elf",
+    "filename": "patchdl_0.3.14.elf",
+    "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.14/patchdl_0.3.14.elf",
     "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
-    "version": "v0.3.13",
-    "last_update": "2026-11-14",
+    "version": "v0.3.14",
+    "last_update": "2026-12-09",
     "category": "",
     "author": "knutwurst",
-    "checksum": "257cce632b9ad701094dad3f8c0206ff87ab6b417415a57ebfd558c5ee3b0c50"
+    "checksum": "9fad5acfb60be984da6f401f559669153102fbb072f7f27de67ebed5161c1f10"
   },
   {
     "id": "cheatrunner",
