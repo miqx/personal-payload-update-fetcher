@@ -26,14 +26,14 @@
   {
     "id": "ps5-cleanup",
     "name": "PS5-Cleanup",
-    "filename": "ps5cleanup_v1.7.elf",
-    "url": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.7/ps5cleanup_v1.7.elf",
+    "filename": "ps5cleanup_v1.8.elf",
+    "url": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.8/ps5cleanup_v1.8.elf",
     "description": "Clean up a jailbroken PS5 like new, no reinstall.",
-    "version": "v1.7",
-    "last_update": "2026-12-09",
+    "version": "v1.8",
+    "last_update": "2026-12-13",
     "category": "",
     "author": "xXBneutzerNameXx",
-    "checksum": "95805443e3a1bd5e4187dcdd4b30d6edab26e865b7d05590b9d98e1759cb0a3e"
+    "checksum": "38d0424a4ca88fe922e97a3816e2fd07a57afe7e53b996df1fd88c8f484df0ad"
   },
   {
     "id": "ps5-patchdl",
