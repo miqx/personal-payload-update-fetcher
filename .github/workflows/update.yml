@@ -1,9 +1,14 @@
 name: Auto-Update PS5 Payload Feed
 
 on:
-  schedule:
+ push:
+   branches:
+     - main
+   paths:
+    - 'urls.json'
+ schedule:
     - cron: '0 */6 * * *'
-  workflow_dispatch:
+ workflow_dispatch:
 
 permissions:
   contents: write
