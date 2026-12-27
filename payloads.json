@@ -3,13 +3,13 @@
     "id": "kstuff-ng",
     "name": "kstuff-ng",
     "filename": "kstuff.elf",
-    "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.05/kstuff.elf",
+    "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.06/kstuff.elf",
     "description": "",
-    "version": "v1.05",
-    "last_update": "2026-12-16",
+    "version": "v1.06",
+    "last_update": "2026-12-26",
     "category": "",
     "author": "EchoStretch",
-    "checksum": "9eaf97eb17fe570ae8d30d553ff4b980252304ee06826070a5c565245e20bdcf"
+    "checksum": "6dc551d67cbdf35fcaa5bf7f6f23c69e41b0304ebad8f32c5c5a19f1563663e3"
   },
   {
     "id": "zhithemes",
@@ -51,13 +51,13 @@
     "id": "cheatrunner",
     "name": "CheatRunner",
     "filename": "CheatRunner.elf",
-    "url": "https://github.com/notmaj0r/CheatRunner/releases/download/v0.18.1/CheatRunner.elf",
+    "url": "https://github.com/notmaj0r/CheatRunner/releases/download/v0.18.2/CheatRunner.elf",
     "description": "A web-based Cheats & Patches for PS5!",
-    "version": "v0.18.1",
-    "last_update": "2026-11-03",
+    "version": "v0.18.2",
+    "last_update": "2026-12-27",
     "category": "",
     "author": "notmaj0r",
-    "checksum": "80535260027983f09fc9d131e11e13591de61ef5eeea458825598263862d2ce8"
+    "checksum": "48876a10625637390b1a6cdb0849b97a67c363de1bb2de798b16b82f830c30f3"
   },
   {
     "id": "ps5-litejb",
